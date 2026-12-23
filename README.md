@@ -1,4 +1,4 @@
-# ahmetardakiroglu.github.io# 
+ahmetardakiroglu.github.io
 Ahmet Arda Kıroğlu
 
 **Bilgisayar Mühendisliği 1. Sınıf Öğrencisi** | Kocaeli Sağlık ve Teknoloji Üniversitesi (KOSTÜ)
