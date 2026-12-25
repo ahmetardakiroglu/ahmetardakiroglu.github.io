@@ -1,182 +1,185 @@
 <!DOCTYPE html>
-<html lang="tr" class="scroll-smooth">
+<html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ahmet Arda Kıroğlu</title>
-  <link rel="icon" type="image/png" href="logo.png" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title>Ahmet Arda Kıroğlu | Bilgisayar Mühendisliği Öğrencisi</title>
+  <meta name="description" content="Ahmet Arda Kıroğlu, yazılım dünyasına yeni adım atan bir Bilgisayar Mühendisliği öğrencisi. PalserMap ve diğer projeleri, eğitimi ve iletişim bilgileri." />
+  <link rel="canonical" href="https://ahmetardakiroglu.github.io/" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:url" content="https://ahmetardakiroglu.github.io/" />
+  <meta property="og:title" content="Ahmet Arda Kıroğlu" />
+  <meta property="og:description" content="Yazılım dünyasına yeni adım atan bir Bilgisayar Mühendisliği öğrencisi. Projelerim ve iletişim bilgilerim." />
+  <meta property="og:image" content="https://ahmetardakiroglu.github.io/assets/paylasim.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ahmet Arda Kıroğlu",
+    "url": "https://ahmetardakiroglu.github.io/",
+    "description": "Bilgisayar Mühendisliği öğrencisi",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Kocaeli Sağlık ve Teknoloji Üniversitesi" },
+    "sameAs": ["https://github.com/ahmetardakiroglu", "https://ahmetarda.net"]
+  }
+  </script>
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
+    @font-face { font-family: Archivo; src: url(assets/archivo-latin-ext-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+    @font-face { font-family: Archivo; src: url(assets/archivo-latin-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122; }
+    :root { --bg: #0b1220; --raised: #131d30; --line: #263550; --text: #eaf0f8; --muted: #a2b1c6; --accent: #5cc3ff; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 Archivo, system-ui, sans-serif; }
+    h1, h2, h3, p, ul { margin: 0; padding: 0; }
+    ul { list-style: none; }
+    a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .wrap { width: min(1080px, 100% - 48px); margin: 0 auto; }
+
+    header { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; }
+    header a { text-decoration: none; }
+    .home { font-weight: 680; }
+    nav { display: flex; gap: 24px; color: var(--muted); font-size: 16px; }
+
+    .intro { padding: 96px 0 88px; }
+    h1 { font-size: clamp(42px, 8.4vw, 92px); font-weight: 760; font-stretch: 116%; line-height: 1; letter-spacing: -.025em; text-wrap: balance; }
+    .lead { max-width: 34em; margin-top: 30px; font-size: 20px; color: var(--muted); }
+    .lead strong { color: var(--text); font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 34px; font-weight: 600; }
+    .button { padding: 12px 20px; border-radius: 10px; background: var(--accent); color: #06121f; text-decoration: none; }
+    .button:hover { background: #8ad4ff; color: #06121f; }
+
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 32px; font-weight: 720; font-stretch: 110%; letter-spacing: -.015em; line-height: 1.15; margin-bottom: 32px; }
+    h3 { font-size: 23px; font-weight: 680; line-height: 1.25; }
+    .muted { color: var(--muted); }
+
+    .shot { display: block; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .shot:hover { border-color: var(--accent); }
+    .shot img { display: block; width: 100%; height: auto; }
+    .project { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px 48px; margin-top: 28px; }
+    .project p + p { margin-top: 12px; }
+    article + .project { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; }
+
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .pair p { margin-top: 8px; }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; }
+    .skills h3 { font-size: 18px; margin-bottom: 10px; }
+    .skills li { padding: 8px 0; border-top: 1px solid var(--line); }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 16px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 36px); }
+      header .wrap { flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 0; }
+      nav { gap: 18px; }
+      .intro { padding: 56px 0; }
+      .lead { font-size: 18px; }
+      section { padding: 52px 0; }
+      .project, .pair, .skills { grid-template-columns: 1fr; }
+      .pair { gap: 32px; }
     }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-200 antialiased selection:bg-sky-500/30 selection:text-sky-200">
-  <!-- Üst Menü -->
-  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
-    <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-      <a href="#" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white">
-        <img src="logo.png" alt="Logo" class="h-7 w-7 rounded-md border border-slate-800 bg-black object-cover" />
-        <span>ahmetarda<span class="text-sky-400">.net</span></span>
-      </a>
-      <nav class="flex items-center gap-6 text-sm text-slate-400">
-        <a href="#hakkimda" class="transition hover:text-white">Hakkımda</a>
-        <a href="#projeler" class="transition hover:text-white">Projeler</a>
-        <a href="#deneyim" class="transition hover:text-white">Deneyim</a>
-        <a href="#yetkinlikler" class="transition hover:text-white">Yetkinlikler</a>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="home" href="#hakkimda">Ahmet Arda Kıroğlu</a>
+      <nav aria-label="Sayfa bölümleri">
+        <a href="#projeler">Projeler</a>
+        <a href="#deneyim">Deneyim</a>
+        <a href="#yetkinlikler">Yetkinlikler</a>
       </nav>
     </div>
   </header>
 
-  <main class="mx-auto max-w-4xl px-6 pb-20 pt-16 sm:pt-24">
-    <!-- Hero Bölümü -->
-    <section id="hakkimda" class="mb-20">
-      <div class="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-medium text-sky-300">
-        <span class="h-2 w-2 rounded-full bg-sky-400"></span>
-        Bilgisayar Mühendisliği 1. Sınıf • KOSTÜ
-      </div>
-
-      <div class="mt-6 flex items-center gap-4">
-        <img src="logo.png" alt="Ahmet Arda Kıroğlu" class="h-14 w-14 shrink-0 rounded-xl border border-slate-800 bg-black object-cover shadow-lg shadow-sky-500/10 sm:h-16 sm:w-16" />
-        <h1 class="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-          Ahmet Arda Kıroğlu
-        </h1>
-      </div>
-
-      <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-        Yazılım dünyasına yeni adım atan, temel seviyede kodlama ve ürün geliştirme üzerine odaklanan bir Bilgisayar Mühendisliği öğrencisiyim. Geliştirme süreçlerinde <span class="font-medium text-slate-200">Claude Code</span> gibi yapay zeka araçlarından aktif olarak destek alarak fikirleri çalışan prototiplere dönüştürmeye ve girişimcilik ekosisteminde yer almaya çalışıyorum.
+  <main>
+    <div id="hakkimda" class="wrap intro">
+      <h1>Ahmet Arda Kıroğlu</h1>
+      <p class="lead">
+        <strong>Yazılım dünyasına yeni adım atan</strong> bir Bilgisayar Mühendisliği öğrencisiyim. Fikirleri çalışan ürünlere dönüştürmeyi seviyorum. Geliştirirken Claude Code gibi yapay zekâ araçlarından yararlanıyor, girişimcilikle de ilgileniyorum.
       </p>
-
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href="mailto:ahmetardakiroglu54@gmail.com" class="inline-flex items-center gap-2 rounded-lg bg-sky-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-sky-500">
-          E-posta Gönder
-        </a>
-        <a href="https://github.com/ahmetardakiroglu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:text-white">
-          GitHub
-        </a>
-        <a href="https://linkedin.com/in/kullaniciadin" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:text-white">
-          LinkedIn
-        </a>
-        <a href="https://ahmetarda.net" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:border-slate-500 hover:text-white">
-          Web Sitesi
-        </a>
+      <div class="actions">
+        <a class="button" href="mailto:ahmetardakiroglu54@gmail.com">E-posta gönder</a>
+        <a href="https://github.com/ahmetardakiroglu" rel="me">GitHub</a>
+        <a href="https://ahmetarda.net" rel="me">ahmetarda.net</a>
       </div>
+    </div>
 
-      <p class="mt-5 text-sm text-slate-500">
-        Serdivan, Sakarya
-      </p>
-    </section>
-
-    <!-- Projeler -->
-    <section id="projeler" class="mb-20">
-      <h2 class="mb-6 text-xl font-semibold tracking-tight text-white">Projeler</h2>
-      <div class="grid gap-5 sm:grid-cols-2">
-        <article class="group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 transition hover:border-sky-500/50 hover:bg-slate-900">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-lg font-semibold text-white transition group-hover:text-sky-300">
-              İnteraktif Çalışma Alanı
-            </h3>
-            <span class="shrink-0 rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-400">
-              Kas 2026 – Devam
-            </span>
-          </div>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Düğüm (node) tabanlı, etkileşimli çalışma alanı arayüzü ve prototip geliştirmeleri.
-          </p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-xs text-slate-300">TypeScript</span>
-            <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-xs text-slate-300">React Flow</span>
+    <section id="projeler">
+      <div class="wrap">
+        <h2>Projeler</h2>
+        <article>
+          <a class="shot" href="https://github.com/ahmetardakiroglu/palsermap">
+            <img src="assets/palsermap.webp" width="1500" height="766" alt="PalserMap ekranı: Avrupa ve Orta Doğu haritasında haber kümeleri, solda son haberler, altta saatlik haber sayısı" />
+          </a>
+          <div class="project">
+            <div>
+              <h3>PalserMap</h3>
+              <p class="muted">Aralık 2026</p>
+            </div>
+            <div>
+              <p>Dünyadan haberleri olayın geçtiği yerde gösteren canlı harita. Haberleri konularına göre ayırıyor, Türkçe ve İngilizce sunuyor. Saatlik yoğunluk şeridiyle günün nabzı da görülebiliyor.</p>
+              <p class="muted">Python, FastAPI, SQLite, React, Leaflet</p>
+              <p class="links"><a href="https://github.com/ahmetardakiroglu/palsermap">Kodu GitHub'da incele</a></p>
+            </div>
           </div>
         </article>
-
-        <article class="group rounded-2xl border border-slate-800 bg-slate-900/50 p-6 transition hover:border-sky-500/50 hover:bg-slate-900">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-lg font-semibold text-white transition group-hover:text-sky-300">
-              PalserMap
-            </h3>
-            <span class="shrink-0 rounded-md bg-slate-800 px-2 py-0.5 text-xs text-slate-400">
-              Ara 2026
-            </span>
+        <article class="project">
+          <div>
+            <h3>İnteraktif Çalışma Alanı</h3>
+            <p class="muted">Kasım 2026'dan beri sürüyor</p>
           </div>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Harita tabanlı veri ve görselleştirme üzerine geliştirilen Python projesi.
-          </p>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span class="rounded-full border border-slate-700 bg-slate-950 px-2.5 py-0.5 text-xs text-slate-300">Python</span>
+          <div>
+            <p>Düğüm (node) tabanlı, etkileşimli bir çalışma alanı arayüzü ve prototipi.</p>
+            <p class="muted">TypeScript, React Flow</p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Girişimcilik Deneyimi & Eğitim -->
-    <section id="deneyim" class="mb-20 grid gap-8 sm:grid-cols-2">
-      <div>
-        <h2 class="mb-5 text-xl font-semibold tracking-tight text-white">Girişimcilik Deneyimi</h2>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-semibold text-white">İTÜ Çekirdek BİGG</h3>
-            <span class="text-xs text-slate-400">Kasım 2026</span>
-          </div>
-          <p class="mt-1 text-sm font-medium text-sky-400">Aşama 1 Ön Değerlendirme Jürisi</p>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Erken aşama girişim fikriyle ilk aşama jüri sunumuna katılındı. İlk aşamada elendi; girişimcilik çalışmaları ve yeni projeler devam ediyor.
-          </p>
+    <section id="deneyim">
+      <div class="wrap pair">
+        <div>
+          <h2>Girişimcilik</h2>
+          <h3>İTÜ Çekirdek BİGG</h3>
+          <p class="muted">Aşama 1 ön değerlendirme jürisi, Kasım 2026</p>
+          <p>Erken aşama girişim fikrimle jüri karşısına çıktım. İlk aşamada elendim; yeni projelerle devam ediyorum.</p>
         </div>
-      </div>
-
-      <div>
-        <h2 class="mb-5 text-xl font-semibold tracking-tight text-white">Eğitim</h2>
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-semibold text-white">KOSTÜ</h3>
-            <span class="text-xs text-slate-400">2026 – Devam</span>
-          </div>
-          <p class="mt-1 text-sm font-medium text-sky-400">Bilgisayar Mühendisliği (Lisans)</p>
-          <p class="mt-3 text-sm leading-relaxed text-slate-400">
-            Kocaeli Sağlık ve Teknoloji Üniversitesi — 1. Sınıf öğrencisi.
-          </p>
+        <div>
+          <h2>Eğitim</h2>
+          <h3>Kocaeli Sağlık ve Teknoloji Üniversitesi</h3>
+          <p class="muted">2026'dan beri</p>
+          <p>Bilgisayar Mühendisliği (lisans), 1. sınıf.</p>
         </div>
       </div>
     </section>
 
-    <!-- Yetkinlikler -->
     <section id="yetkinlikler">
-      <h2 class="mb-6 text-xl font-semibold tracking-tight text-white">Yetkinlikler</h2>
-      <div class="grid gap-4 sm:grid-cols-3">
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-          <h3 class="text-sm font-semibold text-white">Programlama & Web</h3>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-300">Python <span class="text-slate-500">• Temel</span></span>
-            <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-300">TypeScript / JS <span class="text-slate-500">• Temel</span></span>
-            <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-300">PHP <span class="text-slate-500">• Temel</span></span>
-          </div>
-        </div>
-
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-          <h3 class="text-sm font-semibold text-white">Kütüphane & Araçlar</h3>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-300">React Flow</span>
-            <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-300">Claude Code</span>
-          </div>
-        </div>
-
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
-          <h3 class="text-sm font-semibold text-white">Tasarım & Motorlar</h3>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-300">After Effects <span class="text-slate-500">• Orta</span></span>
-            <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs text-slate-300">Unreal Engine <span class="text-slate-500">• Orta</span></span>
-          </div>
+      <div class="wrap">
+        <h2>Yetkinlikler</h2>
+        <div class="skills">
+          <div><h3>Programlama ve web</h3><ul><li>Python</li><li>TypeScript / JavaScript</li><li>PHP</li></ul></div>
+          <div><h3>Kütüphane ve araçlar</h3><ul><li>React Flow</li><li>Claude Code</li></ul></div>
+          <div><h3>Tasarım ve oyun motoru</h3><ul><li>After Effects</li><li>Unreal Engine</li></ul></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
-    © 2027 Ahmet Arda Kıroğlu • GitHub Pages ile barındırılıyor
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Ahmet Arda Kıroğlu, Serdivan, Sakarya</span>
+      <a href="mailto:ahmetardakiroglu54@gmail.com">ahmetardakiroglu54@gmail.com</a>
+    </div>
   </footer>
 </body>
 </html>
