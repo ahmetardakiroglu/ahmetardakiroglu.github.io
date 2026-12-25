@@ -6,7 +6,7 @@
   <title>Ahmet Arda Kıroğlu | Bilgisayar Mühendisliği Öğrencisi</title>
   <meta name="description" content="Ahmet Arda Kıroğlu, yazılım dünyasına yeni adım atan bir Bilgisayar Mühendisliği öğrencisi. PalserMap ve diğer projeleri, eğitimi ve iletişim bilgileri." />
   <link rel="canonical" href="https://ahmetardakiroglu.github.io/" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#e9eef6" />
   <meta property="og:type" content="profile" />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:url" content="https://ahmetardakiroglu.github.io/" />
@@ -29,132 +29,162 @@
   <style>
     @font-face { font-family: Archivo; src: url(assets/archivo-latin-ext-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
     @font-face { font-family: Archivo; src: url(assets/archivo-latin-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122; }
-    :root { --bg: #0b1220; --raised: #131d30; --line: #263550; --text: #eaf0f8; --muted: #a2b1c6; --accent: #5cc3ff; color-scheme: dark; }
+    :root {
+      --bg: #e9eef6; --dot: #c0cbdc; --card: #fff; --line: #cbd5e4; --text: #101a33; --muted: #4d5b78;
+      --wire: #2f4bff; --on-wire: #fff; color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111728; --dot: #2b3654; --card: #1b2440; --line: #33405f; --text: #edf1fb; --muted: #a9b5d0; --wire: #8d9dff; --on-wire: #0e1430; }
+    }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 Archivo, system-ui, sans-serif; }
-    h1, h2, h3, p, ul { margin: 0; padding: 0; }
-    ul { list-style: none; }
-    a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-    a:hover { color: var(--accent); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-    .wrap { width: min(1080px, 100% - 48px); margin: 0 auto; }
-
-    header { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
-    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; }
-    header a { text-decoration: none; }
-    .home { font-weight: 680; }
-    nav { display: flex; gap: 24px; color: var(--muted); font-size: 16px; }
-
-    .intro { padding: 96px 0 88px; }
-    h1 { font-size: clamp(42px, 8.4vw, 92px); font-weight: 760; font-stretch: 116%; line-height: 1; letter-spacing: -.025em; text-wrap: balance; }
-    .lead { max-width: 34em; margin-top: 30px; font-size: 20px; color: var(--muted); }
-    .lead strong { color: var(--text); font-weight: 600; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 34px; font-weight: 600; }
-    .button { padding: 12px 20px; border-radius: 10px; background: var(--accent); color: #06121f; text-decoration: none; }
-    .button:hover { background: #8ad4ff; color: #06121f; }
-
-    section { padding: 72px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: 32px; font-weight: 720; font-stretch: 110%; letter-spacing: -.015em; line-height: 1.15; margin-bottom: 32px; }
-    h3 { font-size: 23px; font-weight: 680; line-height: 1.25; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 18px/1.6 Archivo, system-ui, sans-serif; }
+    h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    a { color: inherit; text-decoration: underline; text-decoration-color: var(--wire); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    a:hover { color: var(--wire); }
+    :focus-visible { outline: 3px solid var(--wire); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: min(1180px, 100% - 64px); margin: 0 auto; }
     .muted { color: var(--muted); }
+    h1, h2 { font-weight: 800; font-stretch: 74%; line-height: .92; letter-spacing: -.012em; }
 
-    .shot { display: block; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-    .shot:hover { border-color: var(--accent); }
-    .shot img { display: block; width: 100%; height: auto; }
-    .project { display: grid; grid-template-columns: 1fr 1.6fr; gap: 12px 48px; margin-top: 28px; }
-    .project p + p { margin-top: 12px; }
-    article + .project { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
-    .links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; }
+    /* Giriş: noktalı çalışma alanı */
+    .canvas { position: relative; min-height: min(100svh, 900px); background: radial-gradient(var(--dot) 1.4px, transparent 1.5px) 0 0 / 26px 26px; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .canvas path { fill: none; stroke: var(--wire); stroke-width: 2.5; }
+    .stage { position: relative; min-height: inherit; }
+    .me { position: absolute; left: 0; top: 50%; width: 47%; transform: translateY(-50%); }
+    h1 { font-size: clamp(76px, 11.4vw, 158px); }
+    h1 span { display: block; }
+    .me p { max-width: min(25em, 37vw); margin-top: 26px; font-size: 20px; background: var(--bg); box-shadow: 0 0 0 8px var(--bg); }
+    .me b { font-weight: 680; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 30px; font-weight: 640; }
+    .button { padding: 12px 20px; border-radius: 10px; background: var(--wire); color: var(--on-wire); text-decoration: none; }
+    .button:hover { color: var(--on-wire); filter: brightness(1.1); }
+    .node { position: absolute; display: block; width: 236px; padding: 16px 18px; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; text-decoration: none; line-height: 1.35; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .node:hover { border-color: var(--wire); color: inherit; }
+    .node.drag { cursor: grabbing; z-index: 3; border-color: var(--wire); }
+    .node::before { content: ""; position: absolute; left: -8px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--card); border: 3px solid var(--wire); }
+    .node strong { display: block; font-size: 19px; font-weight: 700; }
+    .node span { font-size: 15px; color: var(--muted); }
+    .node img { display: block; width: 100%; height: auto; border-radius: 7px; margin-bottom: 12px; pointer-events: none; }
+    .n1 { left: 63%; top: 9%; width: 336px; }
+    .n2 { left: 57%; top: 46%; }
+    .n3 { left: 70%; top: 65%; }
+    .n4 { left: 55%; top: 81%; }
+    .hint { position: absolute; right: 0; bottom: 18px; font-size: 15px; color: var(--muted); }
 
-    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-    .pair p { margin-top: 8px; }
-    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 48px; }
-    .skills h3 { font-size: 18px; margin-bottom: 10px; }
-    .skills li { padding: 8px 0; border-top: 1px solid var(--line); }
+    /* Bölümler */
+    section { padding: 104px 0; border-bottom: 1px solid var(--line); }
+    h2 { font-size: clamp(50px, 6.4vw, 86px); }
+    h3 { font-size: 24px; font-weight: 700; line-height: 1.25; }
+    .lead { font-size: 21px; max-width: 32em; }
+    .head { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px 64px; align-items: end; margin-bottom: 44px; }
+    .head p + p { margin-top: 14px; }
+    .map { display: block; border-radius: 14px; overflow: hidden; }
+    .map img { display: block; width: 100%; height: auto; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px; margin-top: 44px; }
+    .flow li { position: relative; padding: 18px; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; line-height: 1.45; }
+    .flow li + li::before { content: ""; position: absolute; right: 100%; top: 32px; width: 45px; margin-right: 1px; border-top: 2.5px solid var(--wire); }
+    .flow strong { display: block; font-weight: 700; }
+    .flow span { font-size: 16px; color: var(--muted); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .two h2 { font-size: clamp(42px, 4.6vw, 62px); margin-bottom: 30px; }
+    .two p { margin-top: 8px; max-width: 30em; }
+    .skills { display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px 64px; }
+    .skills dl { margin: 0; }
+    .skills dl > div { display: grid; grid-template-columns: 13em 1fr; gap: 4px 24px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .skills dt { color: var(--muted); }
+    .skills dd { margin: 0; font-weight: 640; }
+    footer { padding: 104px 0 44px; }
+    footer .mail { display: inline-block; margin-top: 28px; font-size: clamp(20px, 3.3vw, 40px); font-weight: 640; overflow-wrap: anywhere; }
+    footer .end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; margin-top: 84px; font-size: 16px; }
+    footer .end nav { display: flex; gap: 26px; }
 
-    footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 16px; }
-    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
-
-    @media (max-width: 720px) {
-      .wrap { width: calc(100% - 36px); }
-      header .wrap { flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 0; }
-      nav { gap: 18px; }
-      .intro { padding: 56px 0; }
-      .lead { font-size: 18px; }
-      section { padding: 52px 0; }
-      .project, .pair, .skills { grid-template-columns: 1fr; }
-      .pair { gap: 32px; }
+    @media (max-width: 1180px) {
+      .wrap { width: calc(100% - 40px); }
+      .canvas, .stage { min-height: 0; }
+      .stage { padding: 56px 0 48px; }
+      .me { position: static; width: auto; transform: none; }
+      .me p { max-width: 25em; }
+      h1 { font-size: clamp(68px, 21vw, 140px); }
+      .nodes { display: grid; gap: 18px; margin: 52px 0 0 34px; }
+      .node { position: relative; inset: auto; width: auto; max-width: 440px; cursor: pointer; touch-action: auto; }
+      .hint { display: none; }
+      section { padding: 72px 0; }
+      .head, .two, .skills { grid-template-columns: 1fr; }
+      .two { gap: 60px; }
+      .flow { grid-template-columns: 1fr; gap: 28px; }
+      .flow li + li::before { right: auto; left: 30px; top: auto; bottom: 100%; width: 0; height: 28px; margin: 0 0 1px; border-top: 0; border-left: 2.5px solid var(--wire); }
+      .skills dl > div { grid-template-columns: 1fr; }
+      footer { padding-top: 72px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <a class="home" href="#hakkimda">Ahmet Arda Kıroğlu</a>
-      <nav aria-label="Sayfa bölümleri">
-        <a href="#projeler">Projeler</a>
-        <a href="#deneyim">Deneyim</a>
-        <a href="#yetkinlikler">Yetkinlikler</a>
-      </nav>
-    </div>
-  </header>
-
   <main>
-    <div id="hakkimda" class="wrap intro">
-      <h1>Ahmet Arda Kıroğlu</h1>
-      <p class="lead">
-        <strong>Yazılım dünyasına yeni adım atan</strong> bir Bilgisayar Mühendisliği öğrencisiyim. Fikirleri çalışan ürünlere dönüştürmeyi seviyorum. Girişimcilikle de ilgileniyorum.
-      </p>
-      <div class="actions">
-        <a class="button" href="mailto:ahmetardakiroglu54@gmail.com">E-posta gönder</a>
-        <a href="https://github.com/ahmetardakiroglu" rel="me">GitHub</a>
-        <a href="https://ahmetarda.net" rel="me">ahmetarda.net</a>
+    <div class="canvas" id="hakkimda">
+      <svg aria-hidden="true"></svg>
+      <div class="wrap stage">
+        <div class="me">
+          <h1><span>Ahmet Arda</span> <span id="cikis">Kıroğlu</span></h1>
+          <p><b>Yazılım dünyasına yeni adım atan</b> bir Bilgisayar Mühendisliği öğrencisiyim. Fikirleri çalışan ürünlere dönüştürmeyi seviyorum.</p>
+          <div class="actions">
+            <a class="button" href="mailto:ahmetardakiroglu54@gmail.com">E-posta gönder</a>
+            <a href="https://github.com/ahmetardakiroglu" rel="me">GitHub</a>
+            <a href="https://ahmetarda.net" rel="me">ahmetarda.net</a>
+          </div>
+        </div>
+        <nav class="nodes" aria-label="Sayfa bölümleri">
+          <a class="node n1" href="#palsermap" draggable="false"><img src="assets/palsermap-kucuk.webp" width="640" height="320" alt="" /><strong>PalserMap</strong><span>Canlı dünya haber haritası</span></a>
+          <a class="node n2" href="#calisma-alani" draggable="false"><strong>İnteraktif Çalışma Alanı</strong><span>Düğüm tabanlı arayüz</span></a>
+          <a class="node n3" href="#girisimcilik" draggable="false"><strong>İTÜ Çekirdek BİGG</strong><span>Girişimcilik, 2026</span></a>
+          <a class="node n4" href="#egitim" draggable="false"><strong>KOSTÜ</strong><span>Bilgisayar Mühendisliği</span></a>
+        </nav>
+        <p class="hint">Kutuları sürükleyebilirsiniz</p>
       </div>
     </div>
 
-    <section id="projeler">
+    <section id="palsermap">
       <div class="wrap">
-        <h2>Projeler</h2>
-        <article>
-          <a class="shot" href="https://github.com/ahmetardakiroglu/palsermap">
-            <img src="assets/palsermap.webp" width="1500" height="766" alt="PalserMap ekranı: Avrupa ve Orta Doğu haritasında haber kümeleri, solda son haberler, altta saatlik haber sayısı" />
-          </a>
-          <div class="project">
-            <div>
-              <h3>PalserMap</h3>
-              <p class="muted">Aralık 2026</p>
-            </div>
-            <div>
-              <p>Dünyadan haberleri olayın geçtiği yerde gösteren canlı harita. Haberleri konularına göre ayırıyor, Türkçe ve İngilizce sunuyor. Saatlik yoğunluk şeridiyle günün nabzı da görülebiliyor.</p>
-              <p class="muted">Python, FastAPI, SQLite, React, Leaflet</p>
-              <p class="links"><a href="https://github.com/ahmetardakiroglu/palsermap">Kodu GitHub'da incele</a></p>
-            </div>
-          </div>
-        </article>
-        <article class="project">
+        <div class="head">
+          <h2>PalserMap</h2>
           <div>
-            <h3>İnteraktif Çalışma Alanı</h3>
-            <p class="muted">Kasım 2026'dan beri sürüyor</p>
+            <p class="lead">Dünyadan haberleri olayın geçtiği yerde gösteren canlı harita. Türkçe ve İngilizce çalışıyor, haberin aslını okumak için kaynağa yönlendiriyor.</p>
+            <p class="muted">Aralık 2026. Python, FastAPI, SQLite, React, Leaflet</p>
+            <p><a href="https://github.com/ahmetardakiroglu/palsermap"><b>Kodu GitHub'da incele</b></a></p>
           </div>
-          <div>
-            <p>Düğüm (node) tabanlı, etkileşimli bir çalışma alanı arayüzü ve prototipi.</p>
-            <p class="muted">TypeScript, React Flow</p>
-          </div>
-        </article>
+        </div>
+        <a class="map" href="https://github.com/ahmetardakiroglu/palsermap"><img src="assets/palsermap.webp" width="1444" height="788" loading="lazy" alt="PalserMap haritası: Avrupa, Orta Doğu ve Asya üzerinde haber sayısını ve konu dağılımını gösteren renkli halkalar" /></a>
+        <ol class="flow">
+          <li><strong>Haberi alır</strong><span>RSS akışlarını ve açık veri kaynaklarını düzenli tarar.</span></li>
+          <li><strong>Yerini bulur</strong><span>Metindeki şehir ve ülke adlarını koordinata çevirir.</span></li>
+          <li><strong>Konusunu seçer</strong><span>Afet, siyaset, ekonomi gibi başlıklara ayırır.</span></li>
+          <li><strong>Haritaya koyar</strong><span>Aynı bölgedeki haberleri tek halkada toplar.</span></li>
+        </ol>
       </div>
     </section>
 
-    <section id="deneyim">
-      <div class="wrap pair">
+    <section id="calisma-alani">
+      <div class="wrap head" style="margin-bottom:0">
+        <h2>İnteraktif Çalışma Alanı</h2>
         <div>
+          <p class="lead">Kutuları birbirine bağlayarak çalışılan, düğüm (node) tabanlı bir arayüz ve prototip. Bu sayfanın girişi de aynı fikirden yola çıkıyor.</p>
+          <p class="muted">Kasım 2026'dan beri sürüyor. TypeScript, React Flow</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap two">
+        <div id="girisimcilik">
           <h2>Girişimcilik</h2>
           <h3>İTÜ Çekirdek BİGG</h3>
           <p class="muted">Aşama 1 ön değerlendirme jürisi, Kasım 2026</p>
           <p>Erken aşama girişim fikrimle jüri karşısına çıktım. İlk aşamada elendim; yeni projelerle devam ediyorum.</p>
         </div>
-        <div>
+        <div id="egitim">
           <h2>Eğitim</h2>
           <h3>Kocaeli Sağlık ve Teknoloji Üniversitesi</h3>
           <p class="muted">2026'dan beri</p>
@@ -164,22 +194,112 @@
     </section>
 
     <section id="yetkinlikler">
-      <div class="wrap">
+      <div class="wrap skills">
         <h2>Yetkinlikler</h2>
-        <div class="skills">
-          <div><h3>Programlama ve web</h3><ul><li>Python</li><li>TypeScript / JavaScript</li><li>PHP</li></ul></div>
-          <div><h3>Kütüphane ve araçlar</h3><ul><li>React Flow</li></ul></div>
-          <div><h3>Tasarım ve oyun motoru</h3><ul><li>After Effects</li><li>Unreal Engine</li></ul></div>
-        </div>
+        <dl>
+          <div><dt>Programlama ve web</dt><dd>Python, TypeScript / JavaScript, PHP</dd></div>
+          <div><dt>Kütüphane</dt><dd>React Flow</dd></div>
+          <div><dt>Tasarım ve oyun motoru</dt><dd>After Effects, Unreal Engine</dd></div>
+        </dl>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <span>© 2026 Ahmet Arda Kıroğlu, Serdivan, Sakarya</span>
-      <a href="mailto:ahmetardakiroglu54@gmail.com">ahmetardakiroglu54@gmail.com</a>
+      <h2>Bana yazın</h2>
+      <a class="mail" href="mailto:ahmetardakiroglu54@gmail.com">ahmetardakiroglu54@gmail.com</a>
+      <div class="end">
+        <span class="muted">© 2026 Ahmet Arda Kıroğlu, Serdivan, Sakarya</span>
+        <nav aria-label="Bağlantılar"><a href="https://github.com/ahmetardakiroglu">GitHub</a><a href="https://ahmetarda.net">ahmetarda.net</a><a href="#hakkimda">Başa dön</a></nav>
+      </div>
     </div>
   </footer>
+
+  <script>
+    // Kutular arası bağlantılar ve sürükleme. Script çalışmazsa sayfa yine okunur.
+    (() => {
+      const canvas = document.querySelector(".canvas");
+      const svg = canvas.querySelector("svg");
+      const start = document.getElementById("cikis");
+      const nodes = [...canvas.querySelectorAll(".node")];
+      const wide = matchMedia("(min-width: 1181px)");
+      const paths = nodes.map(() => svg.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "path")));
+      const pos = nodes.map(() => ({ x: 0, y: 0 }));
+
+      // Adın son harfinin sağı: blok genişliği değil, yazının kendisi ölçülür.
+      function nameEnd() {
+        const r = document.createRange();
+        r.selectNodeContents(start);
+        return r.getBoundingClientRect();
+      }
+
+      function wires() {
+        const c = canvas.getBoundingClientRect();
+        const s = nameEnd();
+        nodes.forEach((n, i) => {
+          const b = n.getBoundingClientRect();
+          const x2 = b.left - c.left - 6, y2 = b.top - c.top + b.height / 2;
+          if (wide.matches) {
+            const x1 = s.right - c.left + 14, y1 = s.top - c.top + s.height * 0.56;
+            const k = Math.max(50, Math.abs(x2 - x1) * 0.5);
+            paths[i].setAttribute("d", `M${x1} ${y1}C${x1 + k} ${y1} ${x2 - k} ${y2} ${x2} ${y2}`);
+          } else {
+            const x1 = x2 - 22, y1 = nodes[0].getBoundingClientRect().top - c.top - 26;
+            paths[i].setAttribute("d", `M${x1} ${y1}V${y2 - 14}Q${x1} ${y2} ${x1 + 14} ${y2}H${x2}`);
+          }
+        });
+      }
+
+      nodes.forEach((n, i) => {
+        let from = null, moved = false;
+        n.addEventListener("pointerdown", (e) => {
+          if (!wide.matches || e.button !== 0) return;
+          const c = canvas.getBoundingClientRect(), b = n.getBoundingClientRect(), p = pos[i];
+          from = {
+            x: e.clientX - p.x, y: e.clientY - p.y,
+            minX: p.x + c.left - b.left + 12, maxX: p.x + c.right - b.right - 12,
+            minY: p.y + c.top - b.top + 12, maxY: p.y + c.bottom - b.bottom - 12,
+          };
+          moved = false;
+        });
+        n.addEventListener("pointermove", (e) => {
+          if (!from) return;
+          const x = Math.min(from.maxX, Math.max(from.minX, e.clientX - from.x));
+          const y = Math.min(from.maxY, Math.max(from.minY, e.clientY - from.y));
+          if (!moved && Math.hypot(x - pos[i].x, y - pos[i].y) < 5) return;
+          if (!moved) { moved = true; n.setPointerCapture(e.pointerId); n.classList.add("drag"); }
+          pos[i] = { x, y };
+          n.style.transform = `translate(${x}px, ${y}px)`;
+          wires();
+        });
+        const end = () => { from = null; n.classList.remove("drag"); };
+        n.addEventListener("pointerup", end);
+        n.addEventListener("pointercancel", end);
+        n.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } });
+      });
+
+      // Pencere boyutu değişince kutular ilk yerlerine döner.
+      let width = innerWidth;
+      addEventListener("resize", () => {
+        if (innerWidth !== width) {
+          width = innerWidth;
+          nodes.forEach((n, i) => { pos[i] = { x: 0, y: 0 }; n.style.transform = ""; });
+        }
+        wires();
+      });
+      document.fonts.ready.then(wires);
+      addEventListener("load", wires);
+      wires();
+
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.fonts.ready.then(() => paths.forEach((p, i) => {
+          const len = p.getTotalLength();
+          p.animate([{ strokeDasharray: len, strokeDashoffset: len }, { strokeDasharray: len, strokeDashoffset: 0 }],
+            { duration: 900, delay: i * 120, easing: "cubic-bezier(.3,0,.1,1)", fill: "backwards" });
+        }));
+      }
+    })();
+  </script>
 </body>
 </html>
