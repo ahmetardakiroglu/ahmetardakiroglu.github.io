@@ -13,7 +13,7 @@ Yazılım dünyasına yeni adım atan bir Bilgisayar Mühendisliği öğrencisiy
 
 ## Girişimcilik
 
-- **İTÜ Çekirdek BİGG**, Aşama 1 ön değerlendirme jürisi (Kasım 2026): Erken aşama girişim fikrimle jüri karşısına çıktım. İlk aşamada elendim; yeni projelerle devam ediyorum.
+- **İTÜ Çekirdek BİGG**, Aşama 1 ön değerlendirme jürisi (Kasım 2026): Erken aşama girişim fikrimi jüriye sunma fırsatı buldum. Başvurum maalesef olumsuz sonuçlandı, ama kazandığım deneyimle yeni projeler geliştirmeye devam ediyorum.
 
 ## Yetkinlikler
 
