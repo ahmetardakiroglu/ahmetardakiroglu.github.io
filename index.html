@@ -31,10 +31,7 @@
     @font-face { font-family: Archivo; src: url(assets/archivo-latin-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122; }
     :root {
       --bg: #e9eef6; --dot: #c0cbdc; --card: #fff; --line: #cbd5e4; --text: #101a33; --muted: #4d5b78;
-      --wire: #2f4bff; --on-wire: #fff; color-scheme: light dark;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #111728; --dot: #2b3654; --card: #1b2440; --line: #33405f; --text: #edf1fb; --muted: #a9b5d0; --wire: #8d9dff; --on-wire: #0e1430; }
+      --wire: #2f4bff; --on-wire: #fff; color-scheme: light;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 24px; }
@@ -104,13 +101,20 @@
     @media (max-width: 1180px) {
       .wrap { width: calc(100% - 40px); }
       .canvas, .stage { min-height: 0; }
-      .stage { padding: 56px 0 48px; }
-      .me { position: static; width: auto; transform: none; }
-      .me p { max-width: 25em; }
-      h1 { font-size: clamp(68px, 21vw, 140px); }
-      .nodes { display: grid; gap: 18px; margin: 52px 0 0 34px; }
-      .node { position: relative; inset: auto; width: auto; max-width: 440px; cursor: pointer; touch-action: auto; }
-      .hint { display: none; }
+      .stage { display: flex; flex-direction: column; padding: 34px 0 44px; }
+      .me { display: contents; }
+      h1 { order: 1; font-size: clamp(66px, 20vw, 150px); }
+      .nodes { order: 2; display: grid; gap: 16px; margin-top: 30px; }
+      .hint { order: 3; position: static; margin-top: 16px; text-align: right; }
+      .me p { order: 4; max-width: 25em; margin-top: 24px; }
+      .actions { order: 5; margin-top: 26px; }
+      .node { position: relative; left: auto; top: auto; width: 62%; max-width: 380px; padding: 12px 14px; touch-action: pan-y; }
+      .node strong { font-size: 17px; }
+      .node img { margin-bottom: 10px; }
+      .n1 { margin-left: 35%; width: 65%; }
+      .n2 { margin-left: 27%; }
+      .n3 { margin-left: 38%; }
+      .n4 { margin-left: 22%; }
       section { padding: 72px 0; }
       .head, .two, .skills { grid-template-columns: 1fr; }
       .two { gap: 60px; }
@@ -245,8 +249,9 @@
             const k = Math.max(50, Math.abs(x2 - x1) * 0.5);
             paths[i].setAttribute("d", `M${x1} ${y1}C${x1 + k} ${y1} ${x2 - k} ${y2} ${x2} ${y2}`);
           } else {
-            const x1 = x2 - 22, y1 = nodes[0].getBoundingClientRect().top - c.top - 26;
-            paths[i].setAttribute("d", `M${x1} ${y1}V${y2 - 14}Q${x1} ${y2} ${x1 + 14} ${y2}H${x2}`);
+            // Dar ekran: çizgiler adın altından çıkıp aşağı doğru dallanır.
+            const x1 = s.left - c.left + 16, y1 = s.bottom - c.top + 4, dy = y2 - y1;
+            paths[i].setAttribute("d", `M${x1} ${y1}C${x1} ${y1 + dy * 0.62} ${x2 - Math.max(34, (x2 - x1) * 0.7)} ${y2} ${x2} ${y2}`);
           }
         });
       }
@@ -254,8 +259,9 @@
       nodes.forEach((n, i) => {
         let from = null, moved = false;
         n.addEventListener("pointerdown", (e) => {
-          if (!wide.matches || e.button !== 0) return;
+          if (e.button !== 0) return;
           const c = canvas.getBoundingClientRect(), b = n.getBoundingClientRect(), p = pos[i];
+          // Telefonda dikey hareket sayfayı kaydırır; yana çekince kutu taşınır.
           from = {
             x: e.clientX - p.x, y: e.clientY - p.y,
             minX: p.x + c.left - b.left + 12, maxX: p.x + c.right - b.right - 12,
