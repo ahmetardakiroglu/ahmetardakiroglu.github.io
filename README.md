@@ -2,7 +2,7 @@
 
 **Bilgisayar Mühendisliği 1. sınıf öğrencisi**, Kocaeli Sağlık ve Teknoloji Üniversitesi (KOSTÜ)
 
-Yazılım dünyasına yeni adım atan bir Bilgisayar Mühendisliği öğrencisiyim. Fikirleri çalışan ürünlere dönüştürmeyi seviyorum. Geliştirirken Claude Code gibi yapay zekâ araçlarından yararlanıyor, girişimcilikle de ilgileniyorum.
+Yazılım dünyasına yeni adım atan bir Bilgisayar Mühendisliği öğrencisiyim. Fikirleri çalışan ürünlere dönüştürmeyi seviyorum. Girişimcilikle de ilgileniyorum.
 
 [Web sitem](https://ahmetardakiroglu.github.io) · [ahmetarda.net](https://ahmetarda.net) · [GitHub](https://github.com/ahmetardakiroglu) · [E-posta](mailto:ahmetardakiroglu54@gmail.com)
 
@@ -18,5 +18,5 @@ Yazılım dünyasına yeni adım atan bir Bilgisayar Mühendisliği öğrencisiy
 ## Yetkinlikler
 
 - **Programlama ve web:** Python, TypeScript / JavaScript, PHP
-- **Kütüphane ve araçlar:** React Flow, Claude Code
+- **Kütüphane ve araçlar:** React Flow
 - **Tasarım ve oyun motoru:** After Effects, Unreal Engine
